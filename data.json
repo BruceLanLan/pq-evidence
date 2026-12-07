@@ -1,0 +1,34 @@
+{
+ "stage1": {
+  "accountTapeoutGas": {
+   "value": 377684,
+   "tweet": "约 37.8 万",
+   "source": "reports/pq-account.json S2.executeGas"
+  },
+  "eoaTapeoutGas": {
+   "value": 226715,
+   "tweet": "226,715",
+   "source": "reports/pq-account.json eoaTapeoutGas"
+  },
+  "pqOverheadGas": {
+   "value": 150969,
+   "tweet": "多约 15.1 万",
+   "source": "reports/pq-account.json pqOverheadGas"
+  },
+  "verifyOnlyGas": {
+   "value": 145401,
+   "tweet": "约 14.5 万",
+   "source": "reports/pq-account.json verifyOnlyGas"
+  },
+  "attackCases": {
+   "value": 18,
+   "allRejected": true,
+   "source": "reports/pq-account.json attacks (true would mean the attack got through)"
+  },
+  "block": {
+   "value": 137437504,
+   "source": "reports/pq-account.json block (local BSC fork)"
+  }
+ },
+ "whyRounded": "Gas moves between runs (different leaf and salt per signature): in v5, up to about 120 for the tape-out and about 440 for verify-only. runs.json lists the committed runs; the two v5 runs give 377,800 / 151,085 / 144,965 and 377,684 / 150,969 / 145,401, and reports/v5.json fork.regression.pq_account_fork has a third (377,696 / 145,040)."
+}

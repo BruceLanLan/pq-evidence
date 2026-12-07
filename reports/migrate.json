@@ -1,0 +1,99 @@
+{
+ "block": 137232594,
+ "before": {
+  "nand": 998,
+  "latch": 1000,
+  "bem": 174369,
+  "nfts": 2,
+  "circuits": [
+   "FORK_CIRCUIT_1",
+   "FORK_CIRCUIT_2"
+  ],
+  "miningCircuit": "FORK_CIRCUIT_2"
+ },
+ "migrationGas": {
+  "deployAccount": 738879,
+  "transistorsBatch": 89177,
+  "transistorsTwoSingles_estimate": 134690,
+  "bem": 46517,
+  "nft1_idle": 71568,
+  "nft2_mining": 49668,
+  "bnbSweep": 21067,
+  "totalExclDeploy": 277997,
+  "txCountExclDeploy": 5
+ },
+ "after": {
+  "old": {
+   "nand": 0,
+   "latch": 0,
+   "bem": 0,
+   "nfts": 0,
+   "bnb": 978933000000000
+  },
+  "account": {
+   "nand": 998,
+   "latch": 1000,
+   "bem": 174369,
+   "nfts": 2
+  },
+  "ownerOf": {
+   "FORK_CIRCUIT_1": "<fork-address-1>",
+   "FORK_CIRCUIT_2": "<fork-address-1>"
+  },
+  "getApproved": {
+   "FORK_CIRCUIT_1": "0x0000000000000000000000000000000000000000",
+   "FORK_CIRCUIT_2": "0x0000000000000000000000000000000000000000"
+  },
+  "isApprovedForAll(acct,old)": [
+   0,
+   0
+  ],
+  "bemAllowance(acct,old)": 0
+ },
+ "oldEoaAttempts_revert": {
+  "old_nftTransferFrom": "ERC721InsufficientApproval(address,uint256)",
+  "operator_nftTransferFrom": "ERC721InsufficientApproval(address,uint256)",
+  "old_1155Transfer": "ERC1155MissingApprovalForAll(address,address)",
+  "operator_1155Transfer": "ERC1155MissingApprovalForAll(address,address)",
+  "old_bemTransferFrom": "ERC20InsufficientAllowance(address,uint256,uint256)",
+  "old_podStop": "Ownr()",
+  "old_podStartIdle": "Ownr()",
+  "old_podArm": "Ownr()"
+ },
+ "noControlPass": true,
+ "miningAfterMigration": {
+  "statusAfterMigration": 1,
+  "registrantStillOld": true,
+  "claimToAccount": "<fork-address-1>",
+  "bemIncludingPreMigrationAccrual": 174373,
+  "accountStopGas": 279542,
+  "accountStartIdleGas": 425455,
+  "pass": true
+ },
+ "accountOnwardMulticall": {
+  "executeGas": 338058,
+  "calldataBytes": 4292,
+  "calls": 5,
+  "nextHolds": {
+   "nand": 998,
+   "latch": 1000,
+   "bem": 348746,
+   "nfts": 2
+  },
+  "note": "plain EOA destination, so NFTs use transferFrom",
+  "pass": true
+ },
+ "leavesUsed": 3,
+ "saltTriesPerLeaf": [
+  941,
+  235,
+  1573
+ ],
+ "pass": true,
+ "balanceChecks": {
+  "accountHoldsEverythingOldHeld": true,
+  "oldEoaTokensAndNftsZero": true,
+  "oldEoaBnbSweptBelow0.001": true,
+  "nextHoldsTransistorsAndNftsUnchanged": true
+ }
+}

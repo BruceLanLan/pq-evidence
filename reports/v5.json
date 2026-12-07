@@ -1,0 +1,291 @@
+{
+ "date": "2026-12-04",
+ "note": "Private research, not audited, TEST keys. Local anvil forking BSC mainnet and forge only. v4 numbers: earlier reports (different blocks; EOA baselines identical). The five v4 report files are left as before; the v5 regression runs are recorded here. 4337: reports/aa.json.",
+ "forge": {
+  "tests": {
+   "total": 67,
+   "passed": 67,
+   "suites": {
+    "GasVariants": 19,
+    "QuantumKzg": 3,
+    "WotsAccountV4 (v3 vs frozen v4)": 5,
+    "WotsAccountRecovery": 12,
+    "WotsAccountV5": 11,
+    "WotsAccount4337": 17
+   }
+  },
+  "noop16MeanCallGas": {
+   "v4": 147600,
+   "v5": 148060,
+   "delta": 460
+  },
+  "noopCalldataBytes": {
+   "v4": 2692,
+   "v5": 2724,
+   "delta": 32
+  },
+  "rotateViaExecuteCallGas_v5": 290110,
+  "recoveryInitiateCallGas": {
+   "v4": 276044,
+   "v5": 378301,
+   "delta": 102257
+  },
+  "source": "forge test -vv (<private source>, <private source>); call gas, excludes 21000 and calldata",
+  "caveat4337": "<private source> gas logs include test-harness memory costs (ABI-encoding large memory structs); use reports/aa.json for 4337 gas",
+  "bundlerStarvation": "test_bundler_cannot_starve_execution: tx gas 150k..420k step 1k, 198 limits revert handleOps (leaf kept), 73 land with success, none lands with a failed call",
+  "unsignedFieldSweep": "test_unsigned_field_sweep: 240 variants of verificationGasLimit / callGasLimit / preVerificationGas / fees within the caps (probe call, callGas 100k): 132 revert handleOps (leaf kept), 108 land with success, 0 land with a failed call"
+ },
+ "fork": {
+  "regression": {
+   "pq_account_fork": {
+    "pass": true,
+    "block": 137240956,
+    "attacks": {
+     "tamperedSig": false,
+     "claimsOtherLeaf": false,
+     "changesTargetAndValue": false,
+     "changesCalldata": false,
+     "changesCallGas": false,
+     "changesValidUntil": false,
+     "changesSalt": false,
+     "otherSaltSameDigitSum": false,
+     "tamperedAuthPath": false,
+     "checksumLengthSig67": false,
+     "changesMaxNonce": false,
+     "replay": false,
+     "replayAfterFailedCall": false,
+     "heldBackEarlierLeafAfterSkip": false,
+     "replacementAfterOldLanded": false,
+     "replacedOldAfterNewLanded": false,
+     "oldKeyAfterRotate": false,
+     "newTreeLeaf0": false
+    },
+    "attacksPass": true,
+    "replacement": {
+     "oldFirst": {
+      "oldOk": true,
+      "newRevert": "Replaced()"
+     },
+     "newFirst": {
+      "newOk": true,
+      "oldRevert": "Used()"
+     }
+    },
+    "badPopRevert": "BadPop()",
+    "lostStateRefused": true,
+    "recoveryModeRefusesNormalOp": true,
+    "rotateLeaf(reserved)": 254,
+    "rotateOk": true,
+    "tapeoutGas": {
+     "v4": 376949,
+     "v5": 377696,
+     "delta": 747
+    },
+    "verifyOnlyGas": {
+     "v4": 144237,
+     "v5": 145040,
+     "delta": 803
+    },
+    "rescueGas": {
+     "v4": 249147,
+     "v5": 250001,
+     "delta": 854
+    },
+    "rotateWithPoPGas_v5": 287496,
+    "boundaryProbeSawGas": 102221
+   },
+   "pod_fork": {
+    "pass": true,
+    "block": 137241178,
+    "tapeout": {
+     "v4": 375330,
+     "v5": 376205,
+     "delta": 875
+    },
+    "start": {
+     "v4": 425457,
+     "v5": 426255,
+     "delta": 798
+    },
+    "claim": {
+     "v4": 229223,
+     "v5": 229945,
+     "delta": 722
+    },
+    "bemTransferOut": {
+     "v4": 171023,
+     "v5": 171855,
+     "delta": 832
+    },
+    "stop": {
+     "v4": 279435,
+     "v5": 280398,
+     "delta": 963
+    },
+    "tapeout2": {
+     "v4": 341083,
+     "v5": 341852,
+     "delta": 769
+    },
+    "armStale": {
+     "v4": 251457,
+     "v5": 252207,
+     "delta": 750
+    },
+    "arm": {
+     "v4": 172832,
+     "v5": 173630,
+     "delta": 798
+    },
+    "startVerified": {
+     "v4": 1269640,
+     "v5": 1270616,
+     "delta": 976
+    }
+   },
+   "migrate_fork": {
+    "pass": true,
+    "block": 137241336,
+    "onwardMulticallGas": {
+     "v4": 338058,
+     "v5": 339119,
+     "delta": 1061
+    }
+   },
+   "recovery_fork": {
+    "pass": true,
+    "block": 137241520,
+    "rejected": {
+     "initBadPop": {
+      "txOk": false,
+      "revert": "BadPop()"
+     },
+     "initTamperedNewRoot": {
+      "txOk": false,
+      "revert": "BadSig()"
+     },
+     "initReplay": {
+      "txOk": false,
+      "revert": "Used()"
+     },
+     "finalizeImmediately": {
+      "txOk": false,
+      "revert": "NotReady()"
+     },
+     "strangerCancel": {
+      "txOk": false,
+      "revert": "OnlySelf()"
+     },
+     "finalizeOneMinuteEarly": {
+      "txOk": false,
+      "revert": "NotReady()"
+     },
+     "oldKeyAfterRecovery": {
+      "txOk": false,
+      "revert": "BadSig()"
+     },
+     "oldBackupAfterRecovery": {
+      "txOk": false,
+      "revert": "BadSig()"
+     },
+     "finalizeAfterCancel": {
+      "txOk": false,
+      "revert": "NoPending()"
+     }
+    },
+    "stateLoss": {
+     "reopenRefused": true,
+     "onchainNonce": 2,
+     "recoveryModeFirstLeaf": 62,
+     "primarySignsAfterLoss": false
+    },
+    "deployGas(H=6,BH=4)": {
+     "v4": 1349216,
+     "v5": 2187482,
+     "delta": 838266
+    },
+    "initiateGas": {
+     "v4": 272626,
+     "v5": 375536,
+     "delta": 102910
+    },
+    "finalizeGas": {
+     "v4": 100124,
+     "v5": 100266,
+     "delta": 142
+    },
+    "cancelViaExecuteGas": {
+     "v4": 153118,
+     "v5": 153455,
+     "delta": 337
+    },
+    "noopExecuteGas": {
+     "v4": 142914,
+     "v5": 143351,
+     "delta": 437
+    },
+    "rotateWithPoPGas_v5": 267323,
+    "initiateCalldataBytes": 4964
+   }
+  },
+  "aa4337": {
+   "pass": true,
+   "block": 137242462,
+   "gasSummary": {
+    "note": "tx gas incl. 21000 + calldata. 'first' = the account's first operation (nonce 0 -> 1, first NFT, first EntryPoint deposit); 'steady' = later operations, comparable with the direct relay numbers",
+    "eoaTapeout": 226715,
+    "directRelayTapeoutSteady": 343522,
+    "aaTapeoutHandleOpsSteady": 408936,
+    "aaTapeoutValidateUserOpSteady": [
+     94829
+    ],
+    "aaTapeoutExecute4337Steady": [
+     198360
+    ],
+    "aaTapeoutHandleOpsFirst": 460326,
+    "aaTapeoutValidateUserOpFirst": [
+     129131
+    ],
+    "aaTapeoutExecute4337First": [
+     215460
+    ],
+    "aaTapeoutActualGasUsed(EntryPoint)": 467213,
+    "directRelayNoop": 144974,
+    "aaNoopHandleOps": 203952,
+    "aaNoopValidateUserOp": [
+     83174
+    ],
+    "aaNoopActualGasUsed(EntryPoint)": 208852
+   },
+   "erc7562": {
+    "bannedOpcodesUsed": [],
+    "gasNotFollowedByCall": 0,
+    "externalOps": [
+     "CALL"
+    ],
+    "failed": false
+   },
+   "relayVsAA": {
+    "tapeoutSteady": {
+     "directRelay": 343522,
+     "handleOps4337": 408936,
+     "delta": 65414
+    },
+    "noop": {
+     "directRelay": 144974,
+     "handleOps4337": 203952,
+     "delta": 58978
+    },
+    "keys": "both on the v5 account, same fork run; tx gas incl. 21000 and calldata"
+   }
+  }
+ },
+ "bytecode": {
+  "runtimeBytes": {
+   "v4": 5546,
+   "v5": 9431
+  },
+  "cause": "deploy gas rises by ~0.84M (code deposit 200 gas/byte)"
+ },
+ "pass": true
+}

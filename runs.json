@@ -1,0 +1,82 @@
+{
+ "note": "Each committed run of the account experiment on a local BSC fork, oldest first. Earlier runs used earlier contract versions; the attack list grew from 7 to 18 cases along the way. Gas differs by run because each signature uses a different leaf and salt, which changes calldata.",
+ "runs": [
+  {
+   "date": "2026-12-04",
+   "contractVersion": null,
+   "block": 137220365,
+   "attackCases": 7,
+   "allAttacksRejected": true,
+   "accountTapeoutGas": 419266,
+   "eoaTapeoutGas": 226715,
+   "pqOverheadGas": 192551,
+   "verifyOnlyGas": 182458
+  },
+  {
+   "date": "2026-12-04",
+   "contractVersion": "v3",
+   "block": 137229457,
+   "attackCases": 10,
+   "allAttacksRejected": true,
+   "accountTapeoutGas": 434914,
+   "eoaTapeoutGas": 226715,
+   "pqOverheadGas": 208199,
+   "verifyOnlyGas": 190060
+  },
+  {
+   "date": "2026-12-04",
+   "contractVersion": "v4",
+   "block": 137232101,
+   "attackCases": 14,
+   "allAttacksRejected": true,
+   "accountTapeoutGas": 376852,
+   "eoaTapeoutGas": 226715,
+   "pqOverheadGas": 150137,
+   "verifyOnlyGas": 144136
+  },
+  {
+   "date": "2026-12-04",
+   "contractVersion": "v4",
+   "block": 137233529,
+   "attackCases": 14,
+   "allAttacksRejected": true,
+   "accountTapeoutGas": 376949,
+   "eoaTapeoutGas": 226715,
+   "pqOverheadGas": 150234,
+   "verifyOnlyGas": 144237
+  },
+  {
+   "date": "2026-12-04",
+   "contractVersion": "v4",
+   "block": 137237946,
+   "attackCases": 14,
+   "allAttacksRejected": true,
+   "accountTapeoutGas": 377248,
+   "eoaTapeoutGas": 226715,
+   "pqOverheadGas": 150533,
+   "verifyOnlyGas": 144758
+  },
+  {
+   "date": "2026-12-04",
+   "contractVersion": "v5",
+   "block": 137301472,
+   "attackCases": 18,
+   "allAttacksRejected": true,
+   "accountTapeoutGas": 377800,
+   "eoaTapeoutGas": 226715,
+   "pqOverheadGas": 151085,
+   "verifyOnlyGas": 144965
+  },
+  {
+   "date": "2026-12-05",
+   "contractVersion": "v5",
+   "block": 137437504,
+   "attackCases": 18,
+   "allAttacksRejected": true,
+   "accountTapeoutGas": 377684,
+   "eoaTapeoutGas": 226715,
+   "pqOverheadGas": 150969,
+   "verifyOnlyGas": 145401
+  }
+ ]
+}

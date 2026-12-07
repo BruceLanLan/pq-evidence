@@ -1,0 +1,355 @@
+{
+ "block": 137436091,
+ "entryPoint": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+ "entryPointVersion": "v0.7",
+ "H": 8,
+ "netlist": "TAP-02 nand (7 bytes)",
+ "caps": {
+  "verification_gas": 300000,
+  "call_gas_limit": 600000,
+  "pre_verification_gas": 100000,
+  "max_priority_fee": 5000000000,
+  "max_fee": 5000000000
+ },
+ "entryPointCodeHash": "8db5ff695839d655407cc8490bb7a5d82337a86a6b39c3f0258aa6c3b582fc58",
+ "deployGas": 2178262,
+ "forkBaseFeePerGas": 0,
+ "tapeout": {
+  "txGas": 460172,
+  "calldataBytes": 3428,
+  "events": [
+   {
+    "userOpHash": "0xccae8944df7afc4eb4cac85b198928d23714faad0c62492fb9940f1598177f64",
+    "nonce": 0,
+    "leaf": 0,
+    "success": true,
+    "actualGasCost": 467094000000000,
+    "actualGasUsed": 467094
+   }
+  ],
+  "validateUserOpGas": [
+   129004
+  ],
+  "execute4337Gas": [
+   215469
+  ],
+  "leaf": 0,
+  "callGas": 340030,
+  "callGasLimit": "000000000000000000000000000656c3",
+  "nftToAccount": true,
+  "nandBurned": 1,
+  "nonceAfter": 1,
+  "accountBalanceSpentWei": 935427000000000,
+  "epDepositAfterWei": 268333000000000,
+  "pass": true
+ },
+ "feeBump": {
+  "sameSignatureBytes": true,
+  "userOpHashLow": "05ce25de72be5134e5464eea301bba9dd8680fcb9d22e45c468a61adb3a23403",
+  "userOpHashHigh": "a1105ecc01547bcfd96fa4112ed34bf64b5e3a4485182372ec1371ce90646ebb",
+  "bumpLanded": true,
+  "bumpActualGasCostWei": 1246023000000000,
+  "bumpTxGas": 408879,
+  "bumpValidateUserOpGas": [
+   94847
+  ],
+  "bumpExecute4337Gas": [
+   198369
+  ],
+  "bumpCalldataBytes": 3428,
+  "signerRecordUnchanged": true,
+  "lowAfterBump": {
+   "reason": "AA23 reverted: Used()",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "sameBlockRace": {
+   "lowTxOk": false,
+   "highTxOk": true,
+   "sameBlock": true,
+   "landedOnce": true,
+   "nonceAfter": 3,
+   "leaf": 2
+  },
+  "pass": true
+ },
+ "attackedOpLandsAfterwards": true,
+ "noopTxGas": 204136,
+ "noop": {
+  "txGas": 204136,
+  "calldataBytes": 3236,
+  "events": [
+   {
+    "userOpHash": "0x3c8718b0a37b8d5084405edb422322dcd587872f44eac2ed061d9c3ecf9286e0",
+    "nonce": 55340232221128654848,
+    "leaf": 3,
+    "success": true,
+    "actualGasCost": 209084000000000,
+    "actualGasUsed": 209084
+   }
+  ],
+  "validateUserOpGas": [
+   83195
+  ],
+  "execute4337Gas": [
+   3794
+  ]
+ },
+ "innerFailure": {
+  "success": false,
+  "nonceAfter": 6,
+  "leaf": 5,
+  "epoch": 0
+ },
+ "replacement": {
+  "oldLanded": true,
+  "oldLeaf": 6,
+  "newLeaf": 7,
+  "newMaxNonce": 6,
+  "newAfterOld": {
+   "reason": "AA23 reverted: Replaced()",
+   "txOk": false,
+   "nonceUnchanged": true
+  }
+ },
+ "directRelayNoopGas": 145263,
+ "directRelayTapeoutGas": 343589,
+ "directRelayTapeoutOk": true,
+ "floorProbe": {
+  "callGas": 100000,
+  "callGasLimit": 151587,
+  "probeSawGas": 99952,
+  "success": true
+ },
+ "rescue": {
+  "success": true,
+  "rescueBalanceWei": 10000000000000000,
+  "txGas": 247947
+ },
+ "outsider": {
+  "validateUserOp": "OnlyEntryPoint()",
+  "execute4337": "OnlyEntryPoint()"
+ },
+ "erc7562": {
+  "failed": false,
+  "accountFrameOpcodes": [
+   "ADD",
+   "ADDRESS",
+   "AND",
+   "CALL",
+   "CALLDATACOPY",
+   "CALLDATALOAD",
+   "CALLDATASIZE",
+   "CALLER",
+   "CALLVALUE",
+   "CHAINID",
+   "DIV",
+   "DUP1",
+   "DUP10",
+   "DUP11",
+   "DUP12",
+   "DUP13",
+   "DUP2",
+   "DUP3",
+   "DUP4",
+   "DUP5",
+   "DUP6",
+   "DUP7",
+   "DUP8",
+   "DUP9",
+   "EQ",
+   "GAS",
+   "GT",
+   "ISZERO",
+   "JUMP",
+   "JUMPDEST",
+   "JUMPI",
+   "KECCAK256",
+   "LT",
+   "MLOAD",
+   "MSTORE",
+   "MSTORE8",
+   "NOT",
+   "OR",
+   "POP",
+   "PUSH0",
+   "PUSH1",
+   "PUSH18",
+   "PUSH2",
+   "PUSH32",
+   "PUSH4",
+   "PUSH6",
+   "RETURN",
+   "RETURNDATASIZE",
+   "SGT",
+   "SHL",
+   "SHR",
+   "SLOAD",
+   "SLT",
+   "SSTORE",
+   "SUB",
+   "SWAP1",
+   "SWAP2",
+   "SWAP3",
+   "SWAP4",
+   "SWAP5",
+   "SWAP6",
+   "SWAP7",
+   "SWAP9"
+  ],
+  "bannedOpcodesUsed": [],
+  "gasNotFollowedByCall": 0,
+  "externalOps": [
+   "CALL"
+  ],
+  "note": "depth-1 frame = the account; the only CALL is the prefund to EntryPoint (its deposit); storage touched: the account's own slots only (SLOAD/SSTORE in its own frame)"
+ },
+ "eoaTapeoutGas": 226715,
+ "gasSummary": {
+  "note": "tx gas incl. 21000 + calldata. 'first' = the account's first operation (nonce 0 -> 1, first NFT, first EntryPoint deposit); 'steady' = later operations, comparable with the direct relay numbers",
+  "eoaTapeout": 226715,
+  "directRelayTapeoutSteady": 343589,
+  "aaTapeoutHandleOpsSteady": 408879,
+  "aaTapeoutValidateUserOpSteady": [
+   94847
+  ],
+  "aaTapeoutExecute4337Steady": [
+   198369
+  ],
+  "aaTapeoutHandleOpsFirst": 460172,
+  "aaTapeoutValidateUserOpFirst": [
+   129004
+  ],
+  "aaTapeoutExecute4337First": [
+   215469
+  ],
+  "aaTapeoutActualGasUsed(EntryPoint)": 467094,
+  "directRelayNoop": 145263,
+  "aaNoopHandleOps": 204136,
+  "aaNoopValidateUserOp": [
+   83195
+  ],
+  "aaNoopActualGasUsed(EntryPoint)": 209084
+ },
+ "rejected": {
+  "feeBumpLowCopyAfterBump": {
+   "reason": "AA23 reverted: Used()",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "changedTarget": {
+   "reason": "AA24 signature error",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "changedCalldata": {
+   "reason": "AA24 signature error",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "changedValue": {
+   "reason": "AA24 signature error",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "changedCallGas": {
+   "reason": "AA24 signature error",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "maxFeeOverCap": {
+   "reason": "AA23 reverted: FeeCap()",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "priorityFeeOverCap": {
+   "reason": "AA23 reverted: FeeCap()",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "verificationGasOverCap": {
+   "reason": "AA23 reverted: FeeCap()",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "callGasLimitOverCap": {
+   "reason": "AA23 reverted: FeeCap()",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "preVerificationGasOverCap": {
+   "reason": "AA23 reverted: FeeCap()",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "callGasLimitBelowFloor": {
+   "reason": "AA23 reverted: LowGas()",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "changedMaxNonce": {
+   "reason": "AA24 signature error",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "changedSignedCaps": {
+   "reason": "AA24 signature error",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "flippedSignatureBit": {
+   "reason": "AA24 signature error",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "attachedPaymaster": {
+   "reason": "AA23 reverted: Unsupported()",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "nonceSequence1": {
+   "reason": "AA25 invalid account nonce",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "replay": {
+   "reason": "AA23 reverted: Used()",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "replayTapeout": {
+   "reason": "AA23 reverted: Used()",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "expired": {
+   "reason": "AA22 expired or not due",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "replayAfterInnerFailure": {
+   "reason": "AA23 reverted: Used()",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "replacementAfterOldLanded": {
+   "reason": "AA23 reverted: Replaced()",
+   "txOk": false,
+   "nonceUnchanged": true
+  },
+  "uopLeafBelowDirectRelay": {
+   "reason": "AA23 reverted: Used()",
+   "txOk": false,
+   "nonceUnchanged": true
+  }
+ },
+ "signerStatus": {
+  "level": "ok",
+  "next": 14,
+  "normalLeaves": 254,
+  "reserved": 2,
+  "usedFraction": 0.055
+ },
+ "rejectedAllPass": true,
+ "pass": true
+}

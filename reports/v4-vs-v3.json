@@ -1,0 +1,334 @@
+{
+ "note": "v3 = <private branch> (<private source> v3, frozen copy in <private source>); v4 = <private branch>. Fork numbers: local anvil forks of BSC, v3 and v4 at different blocks ~10 min apart (no archive RPC); TEST keys; nothing sent to a real network. EOA baselines identical across the two runs (tapeout 226,715; PoD overhead diffs equal executeGas diffs), so the diffs are the account's own. Each fork v3 figure is ONE signature: v3 verification walks a message-dependent number of chain steps (5-95%: 450-570, ~132 gas/step), so a single v3 sample carries roughly +/-8k gas noise; v4 always walks 400 steps.",
+ "blocks": {
+  "v3": {
+   "pq-account": 137231516,
+   "pod": 137231721,
+   "migrate": 137231922
+  },
+  "v4": {
+   "pq-account": 137232101,
+   "pod": 137232364,
+   "migrate": 137232594
+  }
+ },
+ "fork": [
+  {
+   "item": "tapeout via account (TAP-02 nand)",
+   "source": "reports/pq-account.json:S2.executeGas",
+   "v3": 420820,
+   "v4": 376852,
+   "diff": -43968,
+   "pct": -10.4,
+   "calldataV3": 2948,
+   "calldataV4": 2884
+  },
+  {
+   "item": "tapeout overhead vs EOA (EOA 226,715 in both runs)",
+   "source": "reports/pq-account.json:pqOverheadGas",
+   "v3": 194105,
+   "v4": 150137,
+   "diff": -43968,
+   "pct": -22.7
+  },
+  {
+   "item": "no-op execute (verify only)",
+   "source": "reports/pq-account.json:verifyOnlyGas",
+   "v3": 198136,
+   "v4": 144136,
+   "diff": -54000,
+   "pct": -27.3,
+   "calldataV3": 2756,
+   "calldataV4": 2692
+  },
+  {
+   "item": "rescue multicall (all transistors + 0.05 BNB)",
+   "source": "reports/pq-account.json:keyHandling.rescueGas",
+   "v3": 303228,
+   "v4": 249099,
+   "diff": -54129,
+   "pct": -17.9
+  },
+  {
+   "item": "boundary: min gas limit, value>0, ~64 KB calldata",
+   "source": "reports/pq-account.json:keyHandling.boundaryGasLimit",
+   "v3": 2571980,
+   "v4": 2568580,
+   "diff": -3400,
+   "pct": -0.1,
+   "calldataV3": 64196,
+   "calldataV4": 64132
+  },
+  {
+   "item": "deploy account (H=6)",
+   "source": "reports/pod.json:account.deployGas",
+   "v3": 830165,
+   "v4": 738867,
+   "diff": -91298,
+   "pct": -11.0
+  },
+  {
+   "item": "PoD tapeout",
+   "source": "reports/pod.json:accountGas.tapeout.executeGas",
+   "v3": 424552,
+   "v4": 375330,
+   "diff": -49222,
+   "pct": -11.6,
+   "calldataV3": 2884,
+   "calldataV4": 2820
+  },
+  {
+   "item": "PoD start",
+   "source": "reports/pod.json:accountGas.start.executeGas",
+   "v3": 472644,
+   "v4": 425457,
+   "diff": -47187,
+   "pct": -10.0,
+   "calldataV3": 3076,
+   "calldataV4": 3012
+  },
+  {
+   "item": "PoD claim",
+   "source": "reports/pod.json:accountGas.claim.executeGas",
+   "v3": 280389,
+   "v4": 229223,
+   "diff": -51166,
+   "pct": -18.2,
+   "calldataV3": 2756,
+   "calldataV4": 2692
+  },
+  {
+   "item": "PoD bemTransferOut",
+   "source": "reports/pod.json:accountGas.bemTransferOut.executeGas",
+   "v3": 216181,
+   "v4": 171023,
+   "diff": -45158,
+   "pct": -20.9,
+   "calldataV3": 2788,
+   "calldataV4": 2724
+  },
+  {
+   "item": "PoD stop",
+   "source": "reports/pod.json:accountGas.stop.executeGas",
+   "v3": 338711,
+   "v4": 279435,
+   "diff": -59276,
+   "pct": -17.5,
+   "calldataV3": 2756,
+   "calldataV4": 2692
+  },
+  {
+   "item": "PoD tapeout2",
+   "source": "reports/pod.json:accountGas.tapeout2.executeGas",
+   "v3": 394318,
+   "v4": 341083,
+   "diff": -53235,
+   "pct": -13.5,
+   "calldataV3": 2884,
+   "calldataV4": 2820
+  },
+  {
+   "item": "PoD armStale",
+   "source": "reports/pod.json:accountGas.armStale.executeGas",
+   "v3": 300717,
+   "v4": 251457,
+   "diff": -49260,
+   "pct": -16.4,
+   "calldataV3": 2788,
+   "calldataV4": 2724
+  },
+  {
+   "item": "PoD arm",
+   "source": "reports/pod.json:accountGas.arm.executeGas",
+   "v3": 221974,
+   "v4": 172832,
+   "diff": -49142,
+   "pct": -22.1,
+   "calldataV3": 2788,
+   "calldataV4": 2724
+  },
+  {
+   "item": "PoD startVerified",
+   "source": "reports/pod.json:accountGas.startVerified.executeGas",
+   "v3": 1319595,
+   "v4": 1269640,
+   "diff": -49955,
+   "pct": -3.8,
+   "calldataV3": 19460,
+   "calldataV4": 19396
+  },
+  {
+   "item": "PoD tapeout: overhead vs EOA",
+   "source": "reports/pod.json:overheadVsEoa.tapeout",
+   "v3": 197837,
+   "v4": 148615,
+   "diff": -49222,
+   "pct": -24.9
+  },
+  {
+   "item": "PoD start: overhead vs EOA",
+   "source": "reports/pod.json:overheadVsEoa.start",
+   "v3": 172081,
+   "v4": 124894,
+   "diff": -47187,
+   "pct": -27.4
+  },
+  {
+   "item": "PoD claim: overhead vs EOA",
+   "source": "reports/pod.json:overheadVsEoa.claim",
+   "v3": 158484,
+   "v4": 107318,
+   "diff": -51166,
+   "pct": -32.3
+  },
+  {
+   "item": "PoD bemTransferOut: overhead vs EOA",
+   "source": "reports/pod.json:overheadVsEoa.bemTransferOut",
+   "v3": 186968,
+   "v4": 141810,
+   "diff": -45158,
+   "pct": -24.2
+  },
+  {
+   "item": "PoD stop: overhead vs EOA",
+   "source": "reports/pod.json:overheadVsEoa.stop",
+   "v3": 183660,
+   "v4": 124384,
+   "diff": -59276,
+   "pct": -32.3
+  },
+  {
+   "item": "migrate: account stop",
+   "source": "reports/migrate.json:miningAfterMigration.accountStopGas",
+   "v3": 332600,
+   "v4": 279542,
+   "diff": -53058,
+   "pct": -16.0
+  },
+  {
+   "item": "migrate: account start (idle)",
+   "source": "reports/migrate.json:miningAfterMigration.accountStartIdleGas",
+   "v3": 472620,
+   "v4": 425455,
+   "diff": -47165,
+   "pct": -10.0
+  },
+  {
+   "item": "migrate: onward multicall (5 calls)",
+   "source": "reports/migrate.json:accountOnwardMulticall.executeGas",
+   "v3": 395501,
+   "v4": 338058,
+   "diff": -57443,
+   "pct": -14.5,
+   "calldataV3": 4356,
+   "calldataV4": 4292
+  }
+ ],
+ "forge16": {
+  "what": "<private source>, forge --isolate (each execute is its own tx: gas = 21000 + calldata + execution), same 16 no-op operations (leaves 1..16, nonce preset 1, cold target 0xdEaF, callGas 100k), fixtures <private source>; numbers copied from: forge test --match-path <private source> -vv",
+  "v3TxGas": [
+   195431,
+   195025,
+   199019,
+   186999,
+   184975,
+   193051,
+   195011,
+   199062,
+   189009,
+   207100,
+   197024,
+   201072,
+   195015,
+   201034,
+   197048,
+   199031
+  ],
+  "v3ChainSteps": [
+   465,
+   480,
+   510,
+   420,
+   405,
+   465,
+   480,
+   510,
+   435,
+   570,
+   495,
+   525,
+   480,
+   525,
+   495,
+   510
+  ],
+  "v4TxGas": [
+   149631,
+   147060,
+   147021,
+   147010,
+   146965,
+   147014,
+   147111,
+   147042,
+   147233,
+   147045,
+   146978,
+   147071,
+   146933,
+   147115,
+   146937,
+   147172
+  ],
+  "v3Mean": 195931.625,
+  "v4Mean": 147208.625,
+  "diffMean": -48723.0,
+  "pctMean": -24.9,
+  "v3GasPerStep": 132.1,
+  "v3ExpectedSteps": 506.1,
+  "v3MeanNormalisedToExpectedSteps": 198638,
+  "diffNormalised": -51429,
+  "pctNormalised": -25.9,
+  "v4SpreadExcludingFirst": 300,
+  "calldataBytes": {
+   "v3": 2756,
+   "v4": 2692,
+   "diff": -64,
+   "why": "-3 checksum chain values (96 bytes) + 1 salt word (32 bytes)"
+  },
+  "calldataGas16_4": {
+   "v3": 39872,
+   "v4": 38572
+  }
+ },
+ "grind": {
+  "rule": "deterministic: salt = 0, 1, 2, ... first with digit sum 560",
+  "sample300": {
+   "n": 300,
+   "mean": 1002.49,
+   "median": 694,
+   "p95": 2901,
+   "max": 5583,
+   "analyticMean": 969.7
+  },
+  "forkSignatures": {
+   "n": 26,
+   "mean": 696.8,
+   "max": 2844
+  },
+  "fixtureSignatures": {
+   "n": 16,
+   "mean": 1006.6875,
+   "max": 3647
+  },
+  "pythonSignSec": "v4 Python sign incl. grind: mean 11.9 ms, max 22 ms over 9 PoD signatures (reports/pod.json signSecPerLeaf); v3 was ~2 ms"
+ },
+ "pass": {
+  "forgeTests": "27/27 (19 GasVariants + 3 QuantumKzg + 5 WotsAccountV4)",
+  "pqsigSelftest": true,
+  "pq_account_fork": true,
+  "pod_fork": true,
+  "migrate_fork": true,
+  "v3BaselineRunsAllPass": true
+ }
+}

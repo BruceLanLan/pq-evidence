@@ -1,0 +1,101 @@
+{
+ "block": 137437504,
+ "H": 8,
+ "version": "v5",
+ "netlist": "TAP-02 nand (7 bytes)",
+ "deployGas": null,
+ "S1": {
+  "migrateGas": [
+   67408,
+   67408
+  ],
+  "pass": true
+ },
+ "S2": {
+  "executeGas": 377684,
+  "calldataBytes": 2916,
+  "circuitId": "FORK_CIRCUIT_3",
+  "nftToAccount": true,
+  "nandBurned": 1,
+  "nonceAfter": 1,
+  "pass": true
+ },
+ "verifyOnlyGas": 145401,
+ "verifyOnlyCalldataBytes": 2724,
+ "verifyOnlyOk": true,
+ "keyHandling": {
+  "failedInnerTxOk": true,
+  "nonceAfterFailed": 3,
+  "starvedTxOk": false,
+  "nonceAfterStarved": 3,
+  "rebroadcastSameDataOk": true,
+  "expiredTxOk": false,
+  "laterLeafOk": true,
+  "replacement": {
+   "oldFirst": {
+    "oldOk": true,
+    "newRevert": "Replaced()"
+   },
+   "newFirst": {
+    "newOk": true,
+    "oldRevert": "Used()"
+   }
+  },
+  "overCapTxOk": false,
+  "boundaryGasLimit": 2568720,
+  "boundaryTxOk": true,
+  "boundaryCalldata": 64164,
+  "signedCallGas": 100000,
+  "probeSawGas": 102221,
+  "rescueOk": true,
+  "rescueGas": 250727,
+  "multicallDirectFromOutsider": false,
+  "badPopRevert": "BadPop()",
+  "badPopInnerFailed": true,
+  "lostStateRefused": true,
+  "recoveryModeRefusesNormalOp": true,
+  "rotateLeaf": 254,
+  "rotateGas": 287774,
+  "rotateOk": true,
+  "newKeyOpOk": true,
+  "pass": true
+ },
+ "attacks": {
+  "tamperedSig": false,
+  "claimsOtherLeaf": false,
+  "changesTargetAndValue": false,
+  "changesCalldata": false,
+  "changesCallGas": false,
+  "changesValidUntil": false,
+  "changesSalt": false,
+  "otherSaltSameDigitSum": false,
+  "tamperedAuthPath": false,
+  "checksumLengthSig67": false,
+  "changesMaxNonce": false,
+  "replay": false,
+  "replayAfterFailedCall": false,
+  "heldBackEarlierLeafAfterSkip": false,
+  "replacementAfterOldLanded": false,
+  "replacedOldAfterNewLanded": false,
+  "oldKeyAfterRotate": false,
+  "newTreeLeaf0": false
+ },
+ "attacksPass": true,
+ "eoaTapeoutGas": 226715,
+ "pqOverheadGas": 150969,
+ "saltTries": [
+  3370,
+  3385,
+  838,
+  174,
+  518,
+  649,
+  619,
+  3777,
+  333,
+  1833,
+  1208,
+  1408
+ ],
+ "pass": true
+}

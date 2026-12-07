@@ -1,0 +1,21 @@
+{
+ "experiment": "E4: KZG opening vs keccak Merkle path over the same real blob (forge, <private source>)",
+ "fixture": "<private source>: random blob (seed 20261204), ckzg + mainnet trusted setup, element 5",
+ "realKzg": {
+  "honest": "accepted",
+  "forged": "rejected",
+  "openingGasExternalCall": 57513,
+  "calldataBytes": 192
+ },
+ "quantumStandIn": {
+  "forgedViaKzg": "accepted"
+ },
+ "hashPath": {
+  "honest": "accepted",
+  "forgedUnderQuantumStandIn": "rejected",
+  "openingGasExternalCall": 12363,
+  "calldataBytes": 448
+ },
+ "scope": "Only the opening check is tested. Binding the keccak root to the blob (watchers + data-availability challenge) and wiring it into any dispute contract are not done.",
+ "caveat": "Gas = execution of one external call measured in forge (same method for both); calldata extra ~256 B for the hash path (~4k gas at 16/byte)."
+}

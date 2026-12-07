@@ -1,0 +1,646 @@
+{
+ "method": {
+  "probe": "gasleft() bracket inside a harness around the verify code only (chains + leaf compression + Merkle path), K messages, leaves 0..K-1; no storage, so warm/cold state does not matter",
+  "exec": "forge --isolate: low-level call of execute() with pre-encoded calldata runs as its own tx; nonce pre-set to 1 (PQ-1 verify-only case), no-op target 0xdEaF (cold). execGas = isolated tx gas - 21000 - calldata gas; execGasMean shifts the sample to the mean verify gas of the K probes",
+  "tx16": "21000 + exec + 4*zero + 16*nonzero calldata bytes",
+  "tx7623": "EIP-7623: 21000 + max(exec + 4*tokens, 10*tokens), tokens = zero + 4*nonzero",
+  "tx40": "pessimistic: 21000 + exec + 10*zero + 40*nonzero (calldata charged at the floor price on top)",
+  "chainId": 31337,
+  "H": 8,
+  "K": 16,
+  "callGas": 2000000
+ },
+ "forgeTestsPassed": [
+  "test_asm_matches_baseline",
+  "test_exec_asm",
+  "test_exec_base",
+  "test_exec_c480",
+  "test_exec_c560",
+  "test_exec_n24",
+  "test_exec_nk",
+  "test_exec_w16",
+  "test_exec_w256",
+  "test_exec_w4",
+  "test_probe_asm",
+  "test_probe_base",
+  "test_probe_c480",
+  "test_probe_c560",
+  "test_probe_n24",
+  "test_probe_nk",
+  "test_probe_w16",
+  "test_probe_w256",
+  "test_probe_w4"
+ ],
+ "calibration": {
+  "pq1TxGas": 182458,
+  "pq1CalldataBytes": 2692,
+  "baseCalldataBytesHere": 2692,
+  "forgeIsolatedTxBase": 195482,
+  "forgeTxBaseWarmTarget": 192982,
+  "residualVsPQ1": -10524,
+  "sampleVerifyGas": 125719,
+  "residualNote": "PQ-1 signed a different digest (chain 56, its own account address), so its chain steps differ; base verify gas spreads 113659-127759 over 16 messages. Comparisons below are like-for-like in forge; read them as deltas vs base.",
+  "gasPerChainStepAsm": 113.7625
+ },
+ "variants": {
+  "base": {
+   "contract": "WotsAccount",
+   "w": 16,
+   "n": 32,
+   "chains": 67,
+   "wotscTarget": null,
+   "merkle": true,
+   "verifyGas": {
+    "mean": 120206,
+    "min": 113659,
+    "max": 127759,
+    "samples": [
+     125704,
+     113659,
+     117679,
+     117694,
+     117679,
+     117694,
+     125734,
+     119719,
+     117679,
+     125734,
+     119704,
+     125749,
+     121714,
+     127759,
+     113689,
+     115714
+    ]
+   },
+   "verifySteps": {
+    "mean": 513.75,
+    "min": 465,
+    "max": 570
+   },
+   "execGasSample": 134818,
+   "execGasSampleSteps": 555,
+   "execGasMean": 129306,
+   "calldataBytes": 2692,
+   "calldataZero": 284,
+   "calldataNonzero": 2408,
+   "sigBytes": 2144,
+   "authBytes": 256,
+   "tx": {
+    "calldataGas16": 39664,
+    "tx16": 189970,
+    "tx7623": 189970,
+    "floorBinds7623": false,
+    "tx40": 249466
+   },
+   "signer": {
+    "chainHashesPerSig": 450,
+    "meanSaltTries": 0,
+    "keygenHashesPerLeaf": 1073,
+    "keygenSecondsPython": 1.1
+   },
+   "deltaVsBaseTx16": 0,
+   "deltaVsBaseTx40": 0
+  },
+  "w4": {
+   "contract": "WotsW",
+   "w": 4,
+   "n": 32,
+   "chains": 133,
+   "wotscTarget": null,
+   "merkle": true,
+   "verifyGas": {
+    "mean": 132561,
+    "min": 130842,
+    "max": 135558,
+    "samples": [
+     135087,
+     130842,
+     131268,
+     131709,
+     131268,
+     132987,
+     133839,
+     131298,
+     131268,
+     134265,
+     131283,
+     134280,
+     132987,
+     135558,
+     131298,
+     131739
+    ]
+   },
+   "verifySteps": {
+    "mean": 201.0,
+    "min": 189,
+    "max": 222
+   },
+   "execGasSample": 149781,
+   "execGasSampleSteps": 204,
+   "execGasMean": 149370,
+   "calldataBytes": 4804,
+   "calldataZero": 301,
+   "calldataNonzero": 4503,
+   "sigBytes": 4256,
+   "authBytes": 256,
+   "tx": {
+    "calldataGas16": 73252,
+    "tx16": 243622,
+    "tx7623": 243622,
+    "floorBinds7623": false,
+    "tx40": 353500
+   },
+   "signer": {
+    "chainHashesPerSig": 195,
+    "meanSaltTries": 0,
+    "keygenHashesPerLeaf": 533,
+    "keygenSecondsPython": 0.5
+   },
+   "deltaVsBaseTx16": 53652,
+   "deltaVsBaseTx40": 104034
+  },
+  "w16": {
+   "contract": "WotsW",
+   "w": 16,
+   "n": 32,
+   "chains": 67,
+   "wotscTarget": null,
+   "merkle": true,
+   "verifyGas": {
+    "mean": 127612,
+    "min": 120675,
+    "max": 135615,
+    "samples": [
+     133440,
+     120675,
+     124935,
+     124950,
+     124935,
+     124950,
+     133470,
+     127095,
+     124935,
+     133470,
+     127080,
+     133485,
+     129210,
+     135615,
+     120705,
+     122850
+    ]
+   },
+   "verifySteps": {
+    "mean": 513.75,
+    "min": 465,
+    "max": 570
+   },
+   "execGasSample": 139425,
+   "execGasSampleSteps": 495,
+   "execGasMean": 142102,
+   "calldataBytes": 2692,
+   "calldataZero": 287,
+   "calldataNonzero": 2405,
+   "sigBytes": 2144,
+   "authBytes": 256,
+   "tx": {
+    "calldataGas16": 39628,
+    "tx16": 202730,
+    "tx7623": 202730,
+    "floorBinds7623": false,
+    "tx40": 262172
+   },
+   "signer": {
+    "chainHashesPerSig": 510,
+    "meanSaltTries": 0,
+    "keygenHashesPerLeaf": 1073,
+    "keygenSecondsPython": 0.0
+   },
+   "deltaVsBaseTx16": 12760,
+   "deltaVsBaseTx40": 12706
+  },
+  "w256": {
+   "contract": "WotsW",
+   "w": 256,
+   "n": 32,
+   "chains": 34,
+   "wotscTarget": null,
+   "merkle": true,
+   "verifyGas": {
+    "mean": 652364,
+    "min": 573140,
+    "max": 754175,
+    "samples": [
+     754175,
+     573140,
+     681770,
+     645575,
+     645560,
+     645575,
+     717995,
+     609380,
+     681770,
+     645575,
+     645575,
+     645590,
+     645575,
+     718010,
+     609380,
+     573185
+    ]
+   },
+   "verifySteps": {
+    "mean": 4382.8125,
+    "min": 3825,
+    "max": 5100
+   },
+   "execGasSample": 658892,
+   "execGasSampleSteps": 4335,
+   "execGasMean": 665696,
+   "calldataBytes": 1636,
+   "calldataZero": 282,
+   "calldataNonzero": 1354,
+   "sigBytes": 1088,
+   "authBytes": 256,
+   "tx": {
+    "calldataGas16": 22792,
+    "tx16": 709488,
+    "tx7623": 709488,
+    "floorBinds7623": false,
+    "tx40": 743676
+   },
+   "signer": {
+    "chainHashesPerSig": 4335,
+    "meanSaltTries": 0,
+    "keygenHashesPerLeaf": 8705,
+    "keygenSecondsPython": 8.2
+   },
+   "deltaVsBaseTx16": 519518,
+   "deltaVsBaseTx40": 494210
+  },
+  "asm": {
+   "contract": "WotsAsm",
+   "w": 16,
+   "n": 32,
+   "chains": 67,
+   "wotscTarget": null,
+   "merkle": true,
+   "verifyGas": {
+    "mean": 80089,
+    "min": 74605,
+    "max": 86383,
+    "samples": [
+     84718,
+     74635,
+     78055,
+     77968,
+     78007,
+     78028,
+     84676,
+     79651,
+     77971,
+     84676,
+     79714,
+     84697,
+     81328,
+     86383,
+     74605,
+     76312
+    ]
+   },
+   "verifySteps": {
+    "mean": 513.75,
+    "min": 465,
+    "max": 570
+   },
+   "execGasSample": 97411,
+   "execGasSampleSteps": 555,
+   "execGasMean": 92761,
+   "calldataBytes": 2692,
+   "calldataZero": 283,
+   "calldataNonzero": 2409,
+   "sigBytes": 2144,
+   "authBytes": 256,
+   "tx": {
+    "calldataGas16": 39676,
+    "tx16": 153437,
+    "tx7623": 153437,
+    "floorBinds7623": false,
+    "tx40": 212951
+   },
+   "signer": {
+    "chainHashesPerSig": 450,
+    "meanSaltTries": 0,
+    "keygenHashesPerLeaf": 1073,
+    "keygenSecondsPython": 0.0
+   },
+   "deltaVsBaseTx16": -36533,
+   "deltaVsBaseTx40": -36515
+  },
+  "c480": {
+   "contract": "WotsC",
+   "w": 16,
+   "n": 32,
+   "chains": 64,
+   "wotscTarget": 480,
+   "merkle": true,
+   "verifyGas": {
+    "mean": 76534,
+    "min": 76409,
+    "max": 76634,
+    "samples": [
+     76634,
+     76577,
+     76598,
+     76604,
+     76409,
+     76457,
+     76541,
+     76526,
+     76598,
+     76625,
+     76478,
+     76442,
+     76520,
+     76505,
+     76547,
+     76490
+    ]
+   },
+   "verifySteps": {
+    "mean": 480.0,
+    "min": 480,
+    "max": 480
+   },
+   "execGasSample": 86120,
+   "execGasSampleSteps": 480,
+   "execGasMean": 86035,
+   "calldataBytes": 2628,
+   "calldataZero": 314,
+   "calldataNonzero": 2314,
+   "sigBytes": 2048,
+   "authBytes": 256,
+   "tx": {
+    "calldataGas16": 38280,
+    "tx16": 145315,
+    "tx7623": 145315,
+    "floorBinds7623": false,
+    "tx40": 202735
+   },
+   "signer": {
+    "chainHashesPerSig": 480,
+    "meanSaltTries": 131.0,
+    "keygenHashesPerLeaf": 1025,
+    "keygenSecondsPython": 1.0
+   },
+   "deltaVsBaseTx16": -44655,
+   "deltaVsBaseTx40": -46731
+  },
+  "c560": {
+   "contract": "WotsC",
+   "w": 16,
+   "n": 32,
+   "chains": 64,
+   "wotscTarget": 560,
+   "merkle": true,
+   "verifyGas": {
+    "mean": 67477,
+    "min": 67413,
+    "max": 67539,
+    "samples": [
+     67533,
+     67539,
+     67497,
+     67440,
+     67413,
+     67503,
+     67482,
+     67488,
+     67413,
+     67461,
+     67524,
+     67467,
+     67461,
+     67446,
+     67446,
+     67515
+    ]
+   },
+   "verifySteps": {
+    "mean": 400.0,
+    "min": 400,
+    "max": 400
+   },
+   "execGasSample": 77462,
+   "execGasSampleSteps": 400,
+   "execGasMean": 77442,
+   "calldataBytes": 2628,
+   "calldataZero": 315,
+   "calldataNonzero": 2313,
+   "sigBytes": 2048,
+   "authBytes": 256,
+   "tx": {
+    "calldataGas16": 38268,
+    "tx16": 136710,
+    "tx7623": 136710,
+    "floorBinds7623": false,
+    "tx40": 194112
+   },
+   "signer": {
+    "chainHashesPerSig": 560,
+    "meanSaltTries": 1224.625,
+    "keygenHashesPerLeaf": 1025,
+    "keygenSecondsPython": 0.0
+   },
+   "deltaVsBaseTx16": -53260,
+   "deltaVsBaseTx40": -55354
+  },
+  "n24": {
+   "contract": "WotsN24",
+   "w": 16,
+   "n": 24,
+   "chains": 51,
+   "wotscTarget": null,
+   "merkle": true,
+   "verifyGas": {
+    "mean": 64923,
+    "min": 59229,
+    "max": 71700,
+    "samples": [
+     69984,
+     59259,
+     64686,
+     60909,
+     62829,
+     64767,
+     68049,
+     62847,
+     62733,
+     69858,
+     64623,
+     68178,
+     66336,
+     71700,
+     59229,
+     62784
+    ]
+   },
+   "verifySteps": {
+    "mean": 392.8125,
+    "min": 345,
+    "max": 450
+   },
+   "execGasSample": 71041,
+   "execGasSampleSteps": 345,
+   "execGasMean": 76657,
+   "calldataBytes": 1732,
+   "calldataZero": 304,
+   "calldataNonzero": 1428,
+   "sigBytes": 1224,
+   "authBytes": 192,
+   "tx": {
+    "calldataGas16": 24064,
+    "tx16": 121721,
+    "tx7623": 121721,
+    "floorBinds7623": false,
+    "tx40": 157817
+   },
+   "signer": {
+    "chainHashesPerSig": 420,
+    "meanSaltTries": 0,
+    "keygenHashesPerLeaf": 817,
+    "keygenSecondsPython": 0.8
+   },
+   "deltaVsBaseTx16": -68249,
+   "deltaVsBaseTx40": -91649
+  },
+  "nk": {
+   "contract": "WotsNextKey",
+   "w": 16,
+   "n": 32,
+   "chains": 67,
+   "wotscTarget": null,
+   "merkle": false,
+   "verifyGas": {
+    "mean": 70270,
+    "min": 65216,
+    "max": 76097,
+    "samples": [
+     74442,
+     65216,
+     68526,
+     68262,
+     68350,
+     68482,
+     74398,
+     69873,
+     68218,
+     74398,
+     70049,
+     74530,
+     71352,
+     76097,
+     65216,
+     66915
+    ]
+   },
+   "verifySteps": {
+    "mean": 513.75,
+    "min": 465,
+    "max": 570
+   },
+   "execGasSample": 89183,
+   "execGasSampleSteps": 465,
+   "execGasMean": 94017,
+   "calldataBytes": 2404,
+   "calldataZero": 225,
+   "calldataNonzero": 2179,
+   "sigBytes": 2144,
+   "authBytes": 0,
+   "tx": {
+    "calldataGas16": 35764,
+    "tx16": 150781,
+    "tx7623": 150781,
+    "floorBinds7623": false,
+    "tx40": 204427
+   },
+   "signer": {
+    "chainHashesPerSig": 540,
+    "meanSaltTries": 0,
+    "keygenHashesPerLeaf": 1073,
+    "keygenSecondsPython": 0.0
+   },
+   "deltaVsBaseTx16": -39189,
+   "deltaVsBaseTx40": -45039
+  }
+ },
+ "wotscCurve": {
+  "480": {
+   "expectedTries": 92.7,
+   "verifierSteps": 480
+  },
+  "500": {
+   "expectedTries": 107.2,
+   "verifierSteps": 460
+  },
+  "520": {
+   "expectedTries": 166.1,
+   "verifierSteps": 440
+  },
+  "540": {
+   "expectedTries": 345.7,
+   "verifierSteps": 420
+  },
+  "560": {
+   "expectedTries": 969.7,
+   "verifierSteps": 400
+  },
+  "580": {
+   "expectedTries": 3690.3,
+   "verifierSteps": 380
+  },
+  "600": {
+   "expectedTries": 19200.7,
+   "verifierSteps": 360
+  },
+  "620": {
+   "expectedTries": 138004.3,
+   "verifierSteps": 340
+  },
+  "640": {
+   "expectedTries": 1388035.3,
+   "verifierSteps": 320
+  }
+ },
+ "wotscEmpirical": {
+  "480": {
+   "messages": 300,
+   "meanTries": 94.3
+  },
+  "560": {
+   "messages": 300,
+   "meanTries": 1057.9
+  }
+ },
+ "asmIntermediate": {
+  "note": "asm v1: memory changes only (scratch reuse, in-place compression, Merkle without allocation), no loop unroll; measured with this script before the unroll",
+  "asm": {
+   "execGasMean": 101331,
+   "tx16": 162007,
+   "tx40": 221521
+  },
+  "c560": {
+   "execGasMean": 83397,
+   "tx16": 142665
+  },
+  "n24": {
+   "execGasMean": 83326,
+   "tx16": 128390
+  },
+  "nk": {
+   "execGasMean": 103911,
+   "tx16": 160675
+  }
+ }
+}

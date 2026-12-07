@@ -1,0 +1,86 @@
+{
+ "block": 137437678,
+ "H": 6,
+ "BH": 4,
+ "recoveryDelaySec": 604800,
+ "netlist": "TAP-02 nand (7 bytes)",
+ "deployGas": 2178250,
+ "tapeoutK1Gas": 376176,
+ "noopExecuteGas": 143651,
+ "nonceBeforeLoss": 2,
+ "stateLoss": {
+  "reopenRefused": true,
+  "onchainNonce": 2,
+  "recoveryModeFirstLeaf": 62,
+  "primarySignsAfterLoss": false
+ },
+ "initiateGas": 375667,
+ "initiateCalldataBytes": 4964,
+ "pending": {
+  "readyAt": 1797018498,
+  "readyAtMinusInit": 604800,
+  "escalated": false,
+  "backupNonce": 2
+ },
+ "finalizeGas": 100266,
+ "afterFinalize": {
+  "rootIsK2": true,
+  "epoch": 1,
+  "nonce": 1,
+  "backupIsB2": true,
+  "backupEpoch": 1,
+  "backupNonce": 0,
+  "pendingCleared": true,
+  "elapsedSec": 604804
+ },
+ "tapeoutK2Gas": 342079,
+ "newKeyTapeoutOk": true,
+ "noopExecuteGasK2": 143574,
+ "initiate2Gas": 375622,
+ "cancelViaExecuteGas": 153647,
+ "cancelOk": true,
+ "rotateGas": 267563,
+ "rotateKeepsBackup": true,
+ "eoaTapeoutGas": 226715,
+ "pqOverheadGasK2": 115364,
+ "rejected": {
+  "initBadPop": {
+   "txOk": false,
+   "revert": "BadPop()"
+  },
+  "initTamperedNewRoot": {
+   "txOk": false,
+   "revert": "BadSig()"
+  },
+  "initReplay": {
+   "txOk": false,
+   "revert": "Used()"
+  },
+  "finalizeImmediately": {
+   "txOk": false,
+   "revert": "NotReady()"
+  },
+  "strangerCancel": {
+   "txOk": false,
+   "revert": "OnlySelf()"
+  },
+  "finalizeOneMinuteEarly": {
+   "txOk": false,
+   "revert": "NotReady()"
+  },
+  "oldKeyAfterRecovery": {
+   "txOk": false,
+   "revert": "BadSig()"
+  },
+  "oldBackupAfterRecovery": {
+   "txOk": false,
+   "revert": "BadSig()"
+  },
+  "finalizeAfterCancel": {
+   "txOk": false,
+   "revert": "NoPending()"
+  }
+ },
+ "rejectedAllPass": true,
+ "pass": true
+}

@@ -1,0 +1,175 @@
+{
+ "block": 137232364,
+ "pod": "0x7E2E0DC66a3bD9103E69b766afA62d9f7b697b46",
+ "podImpl": "0xa3DBe873DA37cD4e4a13c7cEf23a7dB6Ca60f898",
+ "bem": "0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695a",
+ "H": 6,
+ "account": {
+  "address": "<fork-address-2>",
+  "deployGas": 738867,
+  "keygenSec": 0.23
+ },
+ "chainState": {
+  "processorMultiplier": 1,
+  "currentRate_nand_per_s": 8333333,
+  "totalUnverWeight": 41297,
+  "totalVerifWeight": 1626086,
+  "isSealed": true,
+  "paused": false
+ },
+ "unverified": {
+  "circuitId": "FORK_CIRCUIT_1",
+  "startedEvent": true,
+  "registrant": "<fork-address-2>",
+  "status": 1,
+  "unverWeight": 1,
+  "bstar": 1,
+  "pendingAfter1d": 0,
+  "claimByStranger": {
+   "ok": true,
+   "gas": 121893,
+   "to": "<fork-address-2>",
+   "bemToAccount": 174349
+  },
+  "claimByAccount": {
+   "bemToAccount": 174348
+  },
+  "bemOut": {
+   "amount": 348697,
+   "destBalance": 348697,
+   "accountAfter": 0
+  },
+  "afterStop": {
+   "stoppedEvent": true,
+   "status": 3
+  },
+  "pass": true
+ },
+ "verifiedConstructed": {
+  "task": 4,
+  "name": "与非门 NAND",
+  "nIn": 2,
+  "nOut": 1,
+  "vectorCount": 256,
+  "refCircuits": "0xf4412c52ec3ddf7caf5f518b6662f77b02bde28e",
+  "refCircuitId": 4,
+  "mainnetVectorsRoot": "0x1db2f636c3733baef30b98903cf340e4026cec8d1c2bdf72c745727060171b7e",
+  "tasksMappingSlot": 6,
+  "forkConstructedRoot": "0x42afd671db393a2283320af46b5e58423dabe1bc15752001e41d8264aac20bdb",
+  "note": "vectorsRoot overwritten on the fork only",
+  "armedAt": 137232441,
+  "armTxBlock": 137232441,
+  "anchorToStartBlocks": 2,
+  "buildAndSignSec": 5.54,
+  "samples": 32,
+  "startedEvent": true,
+  "taskId": 4,
+  "verifWeight": 1,
+  "optimal": false,
+  "bonus": 0,
+  "registrant": "<fork-address-2>",
+  "claim1hToAccount": 18269,
+  "pass": true
+ },
+ "controls": {
+  "strangerStart": "Ownr()",
+  "strangerArm": "Ownr()",
+  "strangerStop": "Ownr()",
+  "startWithStaleAnchor_65blocks": "Anc()",
+  "pass": true
+ },
+ "eoaBaselineGas": {
+  "tapeout": 226715,
+  "start": 300563,
+  "claim": 121905,
+  "bemTransferOut": 29213,
+  "stop": 155051
+ },
+ "accountGas": {
+  "tapeout": {
+   "executeGas": 375330,
+   "innerEstimate": 232024,
+   "calldataBytes": 2820,
+   "leaf": 0
+  },
+  "start": {
+   "executeGas": 425457,
+   "innerEstimate": 304861,
+   "calldataBytes": 3012,
+   "leaf": 1
+  },
+  "claim": {
+   "executeGas": 229223,
+   "innerEstimate": 106007,
+   "calldataBytes": 2692,
+   "leaf": 2
+  },
+  "bemTransferOut": {
+   "executeGas": 171023,
+   "innerEstimate": 51113,
+   "calldataBytes": 2724,
+   "leaf": 3
+  },
+  "stop": {
+   "executeGas": 279435,
+   "innerEstimate": 161927,
+   "calldataBytes": 2692,
+   "leaf": 4
+  },
+  "tapeout2": {
+   "executeGas": 341083,
+   "innerEstimate": 214653,
+   "calldataBytes": 2820,
+   "leaf": 5
+  },
+  "armStale": {
+   "executeGas": 251457,
+   "innerEstimate": 128574,
+   "calldataBytes": 2724,
+   "leaf": 6
+  },
+  "arm": {
+   "executeGas": 172832,
+   "innerEstimate": 48632,
+   "calldataBytes": 2724,
+   "leaf": 7
+  },
+  "startVerified": {
+   "executeGas": 1269640,
+   "innerEstimate": 1148315,
+   "calldataBytes": 19396,
+   "leaf": 8
+  }
+ },
+ "overheadVsEoa": {
+  "tapeout": 148615,
+  "start": 124894,
+  "claim": 107318,
+  "bemTransferOut": 141810,
+  "stop": 124384
+ },
+ "signSecPerLeaf": [
+  0.01,
+  0.013,
+  0.01,
+  0.014,
+  0.009,
+  0.014,
+  0.011,
+  0.022,
+  0.004
+ ],
+ "saltTriesPerLeaf": [
+  220,
+  573,
+  288,
+  475,
+  124,
+  542,
+  356,
+  1133,
+  120
+ ],
+ "leavesUsed": 9,
+ "pass": true
+}

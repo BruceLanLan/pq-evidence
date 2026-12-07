@@ -1,0 +1,32 @@
+{
+ "block": 137520845,
+ "entryPoint": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+ "H": 8,
+ "op": "execute: safeTransferFrom 1 NAND transistor",
+ "deployGas_slh": 2956170,
+ "deployGas_wots": 2933443,
+ "slh": {
+  "direct_gasUsed": 1009329,
+  "direct_calldataBytes": 8452,
+  "direct_floor": 342910,
+  "direct_verifierGas": 792066,
+  "aa_handleOps_gasUsed": 1055077,
+  "aa_signatureBytes": 8050,
+  "aa_handleOps_calldataBytes": 9028,
+  "aa_verificationGasLimit": 1400000,
+  "aa_floor": 351130,
+  "aa_verifierGas": 769701,
+  "bep736_direct_estimate_excl_wrapper": 342910,
+  "bep736_aa_estimate_excl_wrapper": 351130
+ },
+ "wots": {
+  "direct_gasUsed": 194721,
+  "direct_calldataBytes": 2884,
+  "direct_floor": 120730,
+  "aa_handleOps_gasUsed": 261395,
+  "aa_signatureBytes": 2496,
+  "aa_handleOps_calldataBytes": 3460,
+  "aa_verificationGasLimit": 250000,
+  "aa_floor": 128530
+ }
+}
