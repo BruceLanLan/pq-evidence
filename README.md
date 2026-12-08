@@ -1,4 +1,4 @@
-# pq-evidence · TapeOut post-quantum experiment data / TapeOut 抗量子实验数据
+# TapeOut PQ evidence · TapeOut post-quantum experiment data / TapeOut 抗量子实验数据
 
 **What this is.** Data from a post-quantum experiment on the [TapeOut](https://tapeout.net) protocol (BNB Smart Chain). TapeOut's frozen core only checks `msg.sender` and never verifies a signature itself, so quantum resistance can be added from outside: a holder moves their transistors into a smart account that accepts only hash-based signatures (WOTS+C, keccak only, no elliptic curves), and that account tapes out through the unchanged TapeOut processor. These files measure what that costs in gas and whether it holds up against 18 kinds of attack. Data only: no source code, no bytecode.
 
